@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* Tu CSS existente, puedes dejarlo igual a continuación */
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+/* Botón WhatsApp consistente (verde) */
+.btn-wa {
+  @apply bg-green-600 hover:bg-green-700 text-white transition inline-flex items-center gap-2;
+}
+/* Botón WhatsApp consistente (fondo verde + texto blanco) */
+.btn-wa {
+  @apply bg-green-600 hover:bg-green-700 text-white transition inline-flex items-center gap-2;
+}
+/* === Design System mínimo (botones, badges, etc.) === */
+.btn {
+  @apply inline-flex items-center justify-center font-semibold rounded-md transition
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+}
+.btn-primary {
+  @apply bg-pink-600 hover:bg-pink-700 text-white focus-visible:ring-pink-300;
+}
+.btn-outline {
+  @apply border border-pink-600 text-pink-700 hover:bg-pink-50 focus-visible:ring-pink-300;
+}
+/* Ya creada previamente; la dejamos por si acaso */
+.btn-wa {
+  @apply bg-green-600 hover:bg-green-700 text-white transition inline-flex items-center gap-2
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300 focus-visible:ring-offset-2;
+}
+
+/* Badges (para estados de los mini pigs) */
+.badge {
+  @apply text-xs px-2 py-1 rounded font-medium;
+}
+.badge-disponible { @apply bg-green-100 text-green-800; }
+.badge-reservado  { @apply bg-yellow-100 text-yellow-800; }
+.badge-vendido    { @apply bg-gray-200 text-gray-700; }
+/* Suavizado de fuentes y color de selección */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #E9D8C9; /* arena pálida */
+  color: #2F2926;      /* marrón oscuro */
+}
+/* ====== Tema base “latte” ====== */
+:root {
+  --bg: #F4F1EA;         /* fondo claro */
+  --text: #2B2A28;       /* texto principal */
+  --muted: #6B625B;      /* texto secundario */
+  --accent: #8B5E34;     /* links/botones */
+  --accent-hover: #6F4421;
+  --surface: #FFFFFF;    /* superficies (tarjetas, modales) */
+}
+
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Asegura contraste por defecto */
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  a {
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--accent-hover);
+  }
+}
+
+/* Selección de texto */
+::selection {
+  background: #E9D8C9;
+  color: var(--text);
+}
+
+/* Utilidad opcional para texto secundario */
+.text-muted {
+  color: var(--muted);
+}
+/* ====== Tema base “latte” ====== */
+:root {
+  --bg: #F4F1EA;         /* fondo claro */
+  --text: #2B2A28;       /* texto principal */
+  --muted: #6B625B;      /* texto secundario */
+  --accent: #8B5E34;     /* links/botones */
+  --accent-hover: #6F4421;
+  --surface: #FFFFFF;    /* superficies (tarjetas, modales) */
+}
+
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Asegurar fondo y texto por defecto */
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  a {
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--accent-hover);
+  }
+}
+
+/* Selección de texto */
+::selection {
+  background: #E9D8C9;
+  color: var(--text);
+}
+
+/* Utilidad opcional para texto secundario */
+.text-muted {
+  color: var(--muted);
+}
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-[#8B5E34] px-4 py-2 text-white text-sm font-semibold shadow-sm
+           hover:bg-[#6F4421] hover:shadow-md active:scale-[.98] transition;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-md border border-transparent px-3 py-1.5 text-[#8B5E34] text-sm font-medium
+           hover:border-[#E6D9CE] hover:bg-[#FDF8F3] transition;
+  }
+  .card {
+    @apply rounded-xl border border-[#E7E1DA] bg-white/90 p-4 shadow-sm hover:shadow-md transition;
+  }
+}
+@layer components {
+  .page-gradient-rose {
+    @apply bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FFE6EE] via-[#FFF5F7] to-[#FFFDFB];
+  }
+  .page-gradient-mint {
+    @apply bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E9FFF4] via-[#F5FFFB] to-[#FDFFFE];
+  }
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Botón principal */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-[#8B5E34] px-4 py-2 text-white text-sm font-semibold shadow-sm
+           hover:bg-[#6F4421] hover:shadow-md active:scale-[.98] transition;
+  }
+
+  /* Botón fantasma (bordes ligeros) */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-md border border-transparent px-3 py-1.5 text-[#8B5E34] text-sm font-medium
+           hover:border-[#E6D9CE] hover:bg-[#FDF8F3] transition;
+  }
+
+  /* Tarjeta */
+  .card {
+    @apply rounded-xl border border-[#E7E1DA] bg-white/90 p-4 shadow-sm hover:shadow-md transition;
+  }
+
+  /* Temas de página (fondos) */
+  .page-gradient-rose {
+    @apply bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FFE6EE] via-[#FFF5F7] to-[#FFFDFB];
+  }
+  .page-gradient-mint {
+    @apply bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E9FFF4] via-[#F5FFFB] to-[#FDFFFE];
+  }
+}
+/* 🎨 Fondo durazno suave para el Admin */
+.page-gradient-peach {
+  background: linear-gradient(to bottom right, #ffe5d9, #ffd6e0);
+}
+/* En tu CSS global */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
